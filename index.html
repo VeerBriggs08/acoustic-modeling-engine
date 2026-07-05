@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum DSP - Acoustic Physical Modeling Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="pan-dashboard">
+        <header class="engine-header">
+            <h1>Acoustic Physical Modeling Engine</h1>
+            <p>Additive overtone matrix synthesis simulating low-level 4ths-and-5ths steelpan shell dynamics</p>
+        </header>
+
+        <section class="viewport-container">
+            <canvas id="dspCanvas"></canvas>
+            <div id="oscilloscopeGrid"></div>
+        </section>
+
+        <section class="control-deck">
+            <div class="control-group">
+                <label for="dampingSlider">Shell Absorption (Damping Decay)</label>
+                <input type="range" id="dampingSlider" min="0.2" max="2.5" step="0.05" value="1.20">
+                <div class="slider-readout"><span id="dampingVal">1.20s</span></div>
+            </div>
+            <div class="control-group">
+                <label for="harmonicSlider">Sympathetic Inter-Note Overtones</label>
+                <input type="range" id="harmonicSlider" min="0.0" max="1.0" step="0.05" value="0.45">
+                <div class="slider-readout"><span id="harmonicVal">45%</span> mix</div>
+            </div>
+        </section>
+
+        <section class="control-deck">
+            <div class="control-group">
+                <label for="cutoffSlider">Metal Density (Cutoff Frequency)</label>
+                <input type="range" id="cutoffSlider" min="500" max="8000" step="50" value="3500">
+                <div class="slider-readout"><span id="cutoffVal">3500Hz</span></div>
+            </div>
+            <div class="control-group">
+                <label for="feedbackSlider">Rim Resonance (Feedback Reflection)</label>
+                <input type="range" id="feedbackSlider" min="0" max="100" step="1" value="75">
+                <div class="slider-readout"><span id="feedbackVal">75%</span></div>
+            </div>
+        </section>
+
+        <section class="macro-deck">
+            <div class="macro-group">
+                <label for="keySelector">Root Scale Matrix</label>
+                <select id="keySelector">
+                    <option value="C" selected>C</option>
+                    <option value="C#">C#</option>
+                    <option value="D">D</option>
+                    <option value="D#">D#</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="F#">F#</option>
+                    <option value="G">G</option>
+                    <option value="G#">G#</option>
+                    <option value="A">A</option>
+                    <option value="A#">A#</option>
+                    <option value="B">B</option>
+                </select>
+            </div>
+            <div class="macro-group">
+                <label for="typeSelector">Tonality Vector</label>
+                <select id="typeSelector">
+                    <option value="major">Diatonic Major</option>
+                    <option value="minor" selected>Natural Minor</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="pan-surface-wrapper">
+            <div class="pan-rim">
+                <div id="panSurface" class="pan-grid-surface">
+                    </div>
+            </div>
+        </section>
+
+        <footer class="engine-status">
+            <div class="status-block">
+                <div class="status-dot"></div>
+                <span>DSP Node Context: ACTIVE (44100Hz)</span>
+            </div>
+            <div id="activeNoteReadout" class="matrix-readout">Active Partials: Initialization Idle</div>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
